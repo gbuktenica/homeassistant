@@ -11,8 +11,10 @@ esphome:
   name_add_mac_suffix: false
   friendly_name: ${friendly_name}
 api:
+  batch_delay: 0ms
   encryption:
     key: !secret api
+
 
 wifi:
   ssid: ${ssid}
