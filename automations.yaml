@@ -40,10 +40,12 @@
 - id: gate_door_bell_chime
   alias: Gate Door Bell Chime
   triggers:
-  - entity_id:
-    - binary_sensor.gate_doorbell
-    to: 'on'
-    trigger: state
+  - trigger: event.received
+    target:
+      entity_id: event.gate_doorbell
+    options:
+      event_type:
+      - ring
   conditions:
   - condition: time
     after: 05:30:00
@@ -79,11 +81,15 @@
       - media_player.workshop_speaker
 - id: front_door_bell_chime
   alias: Front Door Bell Chime
+  description: ''
   triggers:
-  - entity_id:
+  - trigger: state
+    entity_id:
     - binary_sensor.doorbell_doorbell
-    to: 'on'
-    trigger: state
+    from:
+    - 'off'
+    to:
+    - 'on'
   conditions:
   - condition: time
     after: 05:30:00
@@ -120,10 +126,12 @@
 - id: gate_door_bell_notification
   alias: Gate Door Bell Notification
   triggers:
-  - entity_id:
-    - binary_sensor.gate_doorbell
-    to: 'on'
-    trigger: state
+  - trigger: event.received
+    target:
+      entity_id: event.gate_doorbell
+    options:
+      event_type:
+      - ring
   conditions:
   - condition: time
     after: 05:30:00
@@ -1458,26 +1466,29 @@
 - id: '1703034379747'
   alias: Washing Alarm Acknowledged
   description: Clear the washing machine finished notification
-  trigger:
-  - platform: time
-    at: '22:00:00'
-  - platform: event
-    event_type: mobile_app_notification_action
+  triggers:
+  - at: '22:00:00'
+    trigger: time
+  - event_type: mobile_app_notification_action
     event_data:
       action: acknowledge_washing
-  - platform: state
-    entity_id: input_boolean.washing_finished
+    trigger: event
+  - entity_id: input_boolean.washing_finished
     to: 'off'
-  condition: []
-  action:
-  - service: input_boolean.turn_off
-    data:
+    trigger: state
+  - trigger: state
+    entity_id: light.laundry_led
+  conditions: []
+  actions:
+  - data: {}
+    action: input_boolean.turn_off
+    target:
       entity_id: input_boolean.washing_finished
-  - service: notify.mobile_app_pixel
-    data:
+  - data:
       message: clear_notification
       data:
         tag: washing
+    action: notify.mobile_app_pixel11
   mode: single
 - id: '1703034389653'
   alias: Washing Finished
@@ -1499,12 +1510,14 @@
     entity_id: input_boolean.washing_running
     state: 'on'
   actions:
-  - data:
-      entity_id: input_boolean.washing_running
+  - data: {}
     action: input_boolean.turn_off
-  - data:
-      entity_id: input_boolean.washing_finished
+    target:
+      entity_id: input_boolean.washing_running
+  - data: {}
     action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.washing_finished
   mode: single
 - id: '1703034398056'
   alias: Washing Finished Notification
@@ -1544,23 +1557,25 @@
 - id: '1703034407474'
   alias: Washing Started
   description: ''
-  trigger:
-  - platform: numeric_state
-    entity_id:
+  triggers:
+  - entity_id:
     - sensor.washer_power
     above: 20
     for:
       minutes: 2
-  condition:
+    trigger: numeric_state
+  conditions:
   - condition: state
     entity_id: input_boolean.washing_running
     state: 'off'
-  action:
-  - service: input_boolean.turn_on
-    data:
+  actions:
+  - data: {}
+    action: input_boolean.turn_on
+    target:
       entity_id: input_boolean.washing_running
-  - service: input_boolean.turn_off
-    data:
+  - data: {}
+    action: input_boolean.turn_off
+    target:
       entity_id: input_boolean.washing_finished
   mode: single
 - id: '1703034538857'
@@ -2023,11 +2038,12 @@
   alias: Party Gate
   description: Just open gate when button pressed and party mode
   triggers:
-  - trigger: state
-    entity_id:
-    - binary_sensor.gate_doorbell
-    to:
-    - 'on'
+  - trigger: event.received
+    target:
+      entity_id: event.gate_doorbell
+    options:
+      event_type:
+      - ring
   conditions:
   - condition: state
     entity_id: input_boolean.party_mode
@@ -2057,7 +2073,7 @@
     data: {}
     target:
       entity_id: cover.gate
-  - action: notify.mobile_app_pixel
+  - action: notify.mobile_app_pixel11
     metadata: {}
     data:
       message: Gate Tag Used

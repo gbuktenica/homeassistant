@@ -212,47 +212,47 @@ cool_lucy:
 retic:
   alias: Retic
   sequence:
-  - service: switch.turn_on
+  - action: valve.open_valve
     target:
-      entity_id: switch.none_zone
+      entity_id: valve.smart_outdoor_timer_unnamed_zone_zone
     data: {}
   - delay:
       hours: 0
       minutes: 10
       seconds: 0
       milliseconds: 0
-  - service: switch.turn_on
+  - action: valve.open_valve
     target:
-      entity_id: switch.none_zone_2
+      entity_id: valve.smart_outdoor_timer_unnamed_zone_zone_2
     data: {}
   - delay:
       hours: 0
       minutes: 10
       seconds: 0
       milliseconds: 0
-  - service: switch.turn_on
+  - action: valve.open_valve
     target:
-      entity_id: switch.none_zone_3
+      entity_id: valve.smart_outdoor_timer_unnamed_zone_zone_3
     data: {}
   - delay:
       hours: 0
       minutes: 10
       seconds: 0
       milliseconds: 0
-  - service: switch.turn_on
+  - action: valve.open_valve
     target:
-      entity_id: switch.none_zone_4
+      entity_id: valve.smart_outdoor_timer_unnamed_zone_zone_4
     data: {}
   - delay:
       hours: 0
       minutes: 0
       seconds: 10
       milliseconds: 0
-  - service: switch.turn_off
+  - action: valve.close_valve
     metadata: {}
-    data: {}
     target:
-      entity_id: switch.none_zone_4
+      entity_id: valve.smart_outdoor_timer_unnamed_zone_zone_4
+    data: {}
   mode: single
   icon: mdi:spray
 gate_garage:

@@ -1,3 +1,6 @@
+esphome:
+  friendly_name: mancave
+
 substitutions:
   device_name: wardrobe-s25
   channel_1: "Wardrobe Light"

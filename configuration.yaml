@@ -53,10 +53,6 @@ homeassistant:
   packages: !include_dir_named packages
   country: AU
 
-http:
-  ssl_certificate: /ssl/fullchain.pem
-  ssl_key: /ssl/privkey.pem
-
 # Text to speech
 tts:
   - platform: google_translate

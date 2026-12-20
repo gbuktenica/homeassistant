@@ -1,0 +1,33 @@
+esphome:
+  name: threadlcd
+  friendly_name: ThreadLCD
+  area: Lounge
+esp32:
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api
+ota:
+  - platform: esphome
+
+openthread:
+  tlv: !secret tlv
+  force_dataset: true
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO0
+      mode:
+        input: true
+        pullup: true
+    name: threadlcd
+    device_class: door
+    filters:
+      - delayed_on: 10ms
