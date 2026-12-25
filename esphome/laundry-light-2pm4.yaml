@@ -1,0 +1,12 @@
+substitutions:
+  device_name: front-esp
+  ip: "10.4.4.22"
+  use_ip: ${ip}
+  ssid: IoTL1
+  platform: "esp8266"
+  board: nodemcuv2
+  #https://github.com/automatous-io/shelly-gen4-esphome
+#####################################
+packages:
+  device_base: !include common/2pm4-base.yaml
+#####################################

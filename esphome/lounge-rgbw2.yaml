@@ -1,0 +1,10 @@
+substitutions:
+  device_name: lounge-rgbw2
+  light_name: lounge-rgb
+  ip: "10.4.4.99"
+  use_ip: ${ip}
+  ssid: IoTL1
+#####################################
+packages:
+  common_base: !include common/base.yaml
+  device_base: !include common/rgbw2.yaml
